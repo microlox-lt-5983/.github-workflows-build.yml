@@ -1,0 +1,16 @@
+name: Build macOS App
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyinstaller
+      - run: pyinstaller --windowed --onefile tavo_skriptas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-app
+          path: dist/tavo_skriptas.app
